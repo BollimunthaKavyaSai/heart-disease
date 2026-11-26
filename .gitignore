@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 catboost_info/
 .ipynb_checkpoints/
+data/raw/kaggle/
