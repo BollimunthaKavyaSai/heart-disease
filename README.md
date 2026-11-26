@@ -36,3 +36,6 @@ Outputs: `results/tables/*.csv`, `results/figures/*.png|pdf` (600 dpi), `results
 `src/pipeline.py` preprocessing, models and search spaces · `src/ensembles.py` hard/soft/fixed/metric-weighted/
 optimised/stacking/AHEM-LC · `src/core.py` one nested development-evaluation cycle ·
 `src/experiments.py` protocols · `src/stats.py` statistical tests · `src/analysis.py` tables and figures.
+
+## Getting the Kaggle file
+Download heart_statlog_cleveland_hungary_final.csv from IEEE DataPort (doi:10.21227/dz4t-cm36) or Kaggle (Heart Disease Dataset (Comprehensive)) and place it in data/raw/kaggle/.
