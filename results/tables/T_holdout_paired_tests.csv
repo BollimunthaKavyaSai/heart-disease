@@ -1,0 +1,25 @@
+dataset,comparison,AUC_diff,DeLong_p,McNemar_b(only AHEM correct),McNemar_c(only comparator correct),McNemar_p
+D1,AHEM-LC vs RF,0.0087,0.2005,1,0,1.0
+D1,AHEM-LC vs XGB,-0.0011,0.9036,0,2,0.5
+D1,AHEM-LC vs LR,0.0032,0.697,1,0,1.0
+D1,AHEM-LC vs SoftVote (equal),0.0,1.0,0,0,1.0
+D1,AHEM-LC vs F1-W (AHEM v1),0.0022,0.3089,0,0,1.0
+D1,AHEM-LC vs Opt-W,0.0087,0.2742,1,0,1.0
+D1,AHEM-LC vs Stacking,0.0087,0.2344,2,1,1.0
+D1,AHEM-LC vs HardVote,,,0,0,1.0
+D2,AHEM-LC vs RF,0.0012,0.747,1,3,0.625
+D2,AHEM-LC vs XGB,0.0044,0.2221,3,1,0.625
+D2,AHEM-LC vs LR,0.0018,0.7767,7,5,0.7744
+D2,AHEM-LC vs SoftVote (equal),-0.0014,0.4495,0,1,1.0
+D2,AHEM-LC vs F1-W (AHEM v1),-0.0014,0.4495,0,1,1.0
+D2,AHEM-LC vs Opt-W,0.0023,0.2521,1,1,1.0
+D2,AHEM-LC vs Stacking,0.001,0.6111,0,0,1.0
+D2,AHEM-LC vs HardVote,,,0,2,0.5
+D2_with_duplicates,AHEM-LC vs RF,-0.0119,0.0048,3,6,0.5078
+D2_with_duplicates,AHEM-LC vs XGB,-0.0004,0.911,3,4,1.0
+D2_with_duplicates,AHEM-LC vs LR,0.0364,0.0031,17,2,0.0007
+D2_with_duplicates,AHEM-LC vs SoftVote (equal),-0.0036,0.3081,0,2,0.5
+D2_with_duplicates,AHEM-LC vs F1-W (AHEM v1),-0.0039,0.2587,0,3,0.25
+D2_with_duplicates,AHEM-LC vs Opt-W,-0.0067,0.0316,2,5,0.4531
+D2_with_duplicates,AHEM-LC vs Stacking,-0.0091,0.0137,1,7,0.0703
+D2_with_duplicates,AHEM-LC vs HardVote,,,1,4,0.375

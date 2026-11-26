@@ -1,0 +1,45 @@
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed: 14.5min remaining:  4.6min
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed: 15.9min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed: 20.8min remaining:  6.6min
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed: 24.8min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  6.8min remaining:  2.1min
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  8.0min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  7.4min remaining:  2.3min
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  8.7min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  5.0min remaining:  1.6min
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  5.5min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  1.5min remaining:   28.3s
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  1.7min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  1.6min remaining:   30.2s
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  1.8min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  1.9min remaining:   36.3s
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  2.2min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  2.1min remaining:   40.1s
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  2.8min finished
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  38 out of  50 | elapsed:  4.9min remaining:  1.5min
+[Parallel(n_jobs=12)]: Done  50 out of  50 | elapsed:  5.5min finished
+== holdout done in 73s
+== original done in 81s
+== external done in 162s
+[D1] 50 outer folds in 957s
+[D2] 50 outer folds in 1489s
+== cv done in 2447s
+[resampling_D1_none] 50 outer folds in 478s
+[resampling_D1_smote] 50 outer folds in 524s
+[resampling_D1_smotenc] 50 outer folds in 331s
+[resampling_D1_classweight] 50 outer folds in 99s
+[resampling_D2_none] 50 outer folds in 108s
+[resampling_D2_smote] 50 outer folds in 131s
+[resampling_D2_smotenc] 50 outer folds in 167s
+[resampling_D2_classweight] 50 outer folds in 332s
+== resampling done in 2172s

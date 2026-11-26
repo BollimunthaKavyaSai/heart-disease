@@ -1,0 +1,79 @@
+dataset,metric,operating_point,comparison,mean_diff,95% CI (corrected),within ±0.02
+D1,roc_auc,0.5,AHEM-LC − RF,0.0067,"[-0.0052, 0.0185]",True
+D1,roc_auc,0.5,AHEM-LC − XGB,0.0074,"[-0.0024, 0.0172]",True
+D1,roc_auc,0.5,AHEM-LC − LR,-0.004,"[-0.0153, 0.0074]",True
+D1,roc_auc,0.5,AHEM-LC − SoftVote (equal),-0.0007,"[-0.0043, 0.0030]",True
+D1,roc_auc,0.5,AHEM-LC − F1-W (AHEM v1),-0.0008,"[-0.0046, 0.0030]",True
+D1,roc_auc,0.5,AHEM-LC − Opt-W,-0.0004,"[-0.0073, 0.0066]",True
+D1,roc_auc,0.5,AHEM-LC − Stacking,-0.0025,"[-0.0107, 0.0058]",True
+D1,roc_auc,0.5,AHEM-LC − HardVote,0.0479,"[0.0222, 0.0737]",False
+D1,brier,0.5,AHEM-LC − RF,-0.0062,"[-0.0127, 0.0004]",
+D1,brier,0.5,AHEM-LC − XGB,-0.0062,"[-0.0132, 0.0008]",
+D1,brier,0.5,AHEM-LC − LR,0.0027,"[-0.0049, 0.0103]",
+D1,brier,0.5,AHEM-LC − SoftVote (equal),0.0006,"[-0.0012, 0.0024]",
+D1,brier,0.5,AHEM-LC − F1-W (AHEM v1),0.0006,"[-0.0012, 0.0025]",
+D1,brier,0.5,AHEM-LC − Opt-W,0.0002,"[-0.0036, 0.0040]",
+D1,brier,0.5,AHEM-LC − Stacking,0.0025,"[-0.0040, 0.0091]",
+D1,brier,0.5,AHEM-LC − HardVote,-0.0244,"[-0.0483, -0.0006]",
+D1,balanced_accuracy,0.5,AHEM-LC − RF,0.0114,"[-0.0118, 0.0346]",
+D1,balanced_accuracy,0.5,AHEM-LC − XGB,0.0121,"[-0.0102, 0.0345]",
+D1,balanced_accuracy,0.5,AHEM-LC − LR,-0.0119,"[-0.0399, 0.0161]",
+D1,balanced_accuracy,0.5,AHEM-LC − SoftVote (equal),0.0007,"[-0.0090, 0.0104]",
+D1,balanced_accuracy,0.5,AHEM-LC − F1-W (AHEM v1),0.0004,"[-0.0096, 0.0104]",
+D1,balanced_accuracy,0.5,AHEM-LC − Opt-W,-0.0019,"[-0.0209, 0.0170]",
+D1,balanced_accuracy,0.5,AHEM-LC − Stacking,-0.0032,"[-0.0282, 0.0218]",
+D1,balanced_accuracy,0.5,AHEM-LC − HardVote,0.0021,"[-0.0123, 0.0165]",
+D1,sensitivity,0.5,AHEM-LC − RF,0.0021,"[-0.0369, 0.0411]",
+D1,sensitivity,0.5,AHEM-LC − XGB,0.0035,"[-0.0281, 0.0352]",
+D1,sensitivity,0.5,AHEM-LC − LR,-0.0109,"[-0.0561, 0.0344]",
+D1,sensitivity,0.5,AHEM-LC − SoftVote (equal),0.0015,"[-0.0117, 0.0147]",
+D1,sensitivity,0.5,AHEM-LC − F1-W (AHEM v1),0.0015,"[-0.0117, 0.0147]",
+D1,sensitivity,0.5,AHEM-LC − Opt-W,-0.0014,"[-0.0310, 0.0282]",
+D1,sensitivity,0.5,AHEM-LC − Stacking,-0.0008,"[-0.0387, 0.0371]",
+D1,sensitivity,0.5,AHEM-LC − HardVote,0.0,"[-0.0186, 0.0187]",
+D1,specificity,sens,AHEM-LC − RF,0.0299,"[-0.0364, 0.0963]",
+D1,specificity,sens,AHEM-LC − XGB,0.0368,"[-0.0203, 0.0938]",
+D1,specificity,sens,AHEM-LC − LR,-0.0139,"[-0.0788, 0.0509]",
+D1,specificity,sens,AHEM-LC − SoftVote (equal),-0.0024,"[-0.0331, 0.0283]",
+D1,specificity,sens,AHEM-LC − F1-W (AHEM v1),-0.0024,"[-0.0338, 0.0290]",
+D1,specificity,sens,AHEM-LC − Opt-W,-0.0066,"[-0.0550, 0.0417]",
+D1,specificity,sens,AHEM-LC − Stacking,0.0099,"[-0.0525, 0.0722]",
+D2,roc_auc,0.5,AHEM-LC − RF,0.0039,"[-0.0010, 0.0088]",True
+D2,roc_auc,0.5,AHEM-LC − XGB,0.0016,"[-0.0040, 0.0072]",True
+D2,roc_auc,0.5,AHEM-LC − LR,0.0079,"[0.0021, 0.0137]",True
+D2,roc_auc,0.5,AHEM-LC − SoftVote (equal),0.0005,"[-0.0013, 0.0023]",True
+D2,roc_auc,0.5,AHEM-LC − F1-W (AHEM v1),0.0005,"[-0.0013, 0.0023]",True
+D2,roc_auc,0.5,AHEM-LC − Opt-W,0.0009,"[-0.0027, 0.0046]",True
+D2,roc_auc,0.5,AHEM-LC − Stacking,0.0011,"[-0.0023, 0.0045]",True
+D2,roc_auc,0.5,AHEM-LC − HardVote,0.0463,"[0.0354, 0.0572]",False
+D2,brier,0.5,AHEM-LC − RF,-0.003,"[-0.0061, 0.0001]",
+D2,brier,0.5,AHEM-LC − XGB,0.0,"[-0.0033, 0.0033]",
+D2,brier,0.5,AHEM-LC − LR,-0.0067,"[-0.0109, -0.0025]",
+D2,brier,0.5,AHEM-LC − SoftVote (equal),-0.0005,"[-0.0014, 0.0005]",
+D2,brier,0.5,AHEM-LC − F1-W (AHEM v1),-0.0005,"[-0.0014, 0.0005]",
+D2,brier,0.5,AHEM-LC − Opt-W,-0.0001,"[-0.0021, 0.0019]",
+D2,brier,0.5,AHEM-LC − Stacking,0.0001,"[-0.0021, 0.0023]",
+D2,brier,0.5,AHEM-LC − HardVote,-0.0189,"[-0.0286, -0.0092]",
+D2,balanced_accuracy,0.5,AHEM-LC − RF,0.0049,"[-0.0054, 0.0152]",
+D2,balanced_accuracy,0.5,AHEM-LC − XGB,0.0058,"[-0.0043, 0.0158]",
+D2,balanced_accuracy,0.5,AHEM-LC − LR,0.0133,"[-0.0002, 0.0268]",
+D2,balanced_accuracy,0.5,AHEM-LC − SoftVote (equal),-0.0005,"[-0.0050, 0.0040]",
+D2,balanced_accuracy,0.5,AHEM-LC − F1-W (AHEM v1),-0.0005,"[-0.0050, 0.0040]",
+D2,balanced_accuracy,0.5,AHEM-LC − Opt-W,0.0046,"[-0.0047, 0.0139]",
+D2,balanced_accuracy,0.5,AHEM-LC − Stacking,0.0029,"[-0.0059, 0.0118]",
+D2,balanced_accuracy,0.5,AHEM-LC − HardVote,0.0003,"[-0.0060, 0.0067]",
+D2,sensitivity,0.5,AHEM-LC − RF,-0.0043,"[-0.0187, 0.0101]",
+D2,sensitivity,0.5,AHEM-LC − XGB,0.0057,"[-0.0069, 0.0183]",
+D2,sensitivity,0.5,AHEM-LC − LR,0.021,"[0.0042, 0.0379]",
+D2,sensitivity,0.5,AHEM-LC − SoftVote (equal),-0.001,"[-0.0073, 0.0053]",
+D2,sensitivity,0.5,AHEM-LC − F1-W (AHEM v1),-0.001,"[-0.0073, 0.0053]",
+D2,sensitivity,0.5,AHEM-LC − Opt-W,0.0024,"[-0.0089, 0.0136]",
+D2,sensitivity,0.5,AHEM-LC − Stacking,-0.0073,"[-0.0197, 0.0051]",
+D2,sensitivity,0.5,AHEM-LC − HardVote,-0.0018,"[-0.0121, 0.0086]",
+D2,specificity,sens,AHEM-LC − RF,0.0105,"[-0.0058, 0.0268]",
+D2,specificity,sens,AHEM-LC − XGB,0.008,"[-0.0099, 0.0260]",
+D2,specificity,sens,AHEM-LC − LR,0.0241,"[0.0029, 0.0454]",
+D2,specificity,sens,AHEM-LC − SoftVote (equal),-0.0005,"[-0.0131, 0.0121]",
+D2,specificity,sens,AHEM-LC − F1-W (AHEM v1),-0.0002,"[-0.0127, 0.0122]",
+D2,specificity,sens,AHEM-LC − Opt-W,0.0073,"[-0.0055, 0.0202]",
+D2,specificity,sens,AHEM-LC − Stacking,0.0078,"[-0.0030, 0.0186]",

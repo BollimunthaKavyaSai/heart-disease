@@ -1,0 +1,5 @@
+manuscript/
+__pycache__/
+*.pyc
+catboost_info/
+.ipynb_checkpoints/

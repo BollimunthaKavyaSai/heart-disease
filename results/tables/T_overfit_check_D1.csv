@@ -1,0 +1,15 @@
+method,inner_OOF_AUC,outer_test_AUC
+LR,0.91,0.915
+RF,0.903,0.904
+XGB,0.898,0.903
+SVM,0.908,0.912
+KNN,0.896,0.902
+DT,0.825,0.833
+CatBoost,0.887,0.892
+HardVote,0.859,0.863
+SoftVote,0.909,0.911
+Fixed-W,0.908,0.909
+F1-W,0.909,0.911
+Opt-W,0.911,0.911
+Stacking,0.906,0.913
+AHEM-LC,0.91,0.911

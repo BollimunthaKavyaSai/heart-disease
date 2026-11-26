@@ -1,0 +1,14 @@
+,D1 Cleveland,"D2 Kaggle (dedup, zeros->missing)",UCI Cleveland,UCI Hungary,UCI Switzerland,UCI VA
+age,0,0.0,0,0,0,0
+ca,4,n/a,4,291,118,198
+chol,0,172.0,0,23,123,56
+cp,0,0.0,0,0,0,0
+exang,0,0.0,0,1,1,53
+fbs,0,0.0,0,8,75,7
+oldpeak,0,0.0,0,0,6,56
+restecg,0,0.0,0,1,1,0
+sex,0,0.0,0,0,0,0
+slope,0,1.0,0,190,17,102
+thal,2,n/a,2,266,52,166
+thalach,0,0.0,0,1,1,53
+trestbps,0,1.0,0,1,2,57

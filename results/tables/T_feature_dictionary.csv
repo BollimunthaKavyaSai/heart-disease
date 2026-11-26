@@ -1,0 +1,14 @@
+feature,description,type,in_D1,in_D2,D1_unique,D2_unique
+age,Age (years),numeric,yes,yes,41,50
+sex,"Sex (1 male, 0 female)",categorical/binary,yes,yes,2,2
+cp,"Chest pain type (1 typical, 2 atypical, 3 non-anginal, 4 asymptomatic)",categorical/binary,yes,yes,4,4
+trestbps,Resting blood pressure (mm Hg),numeric,yes,yes,50,66
+chol,Serum cholesterol (mg/dl),numeric,yes,yes,152,221
+fbs,Fasting blood sugar > 120 mg/dl,categorical/binary,yes,yes,2,2
+restecg,"Resting ECG (0 normal, 1 ST-T abnormality, 2 LVH)",categorical/binary,yes,yes,3,3
+thalach,Maximum heart rate achieved,numeric,yes,yes,91,119
+exang,Exercise-induced angina,categorical/binary,yes,yes,2,2
+oldpeak,ST depression induced by exercise,numeric,yes,yes,40,53
+slope,"Slope of peak exercise ST segment (1 up, 2 flat, 3 down)",categorical/binary,yes,yes,3,3
+ca,Number of major vessels coloured by fluoroscopy (0-3),numeric,yes,no,4,-
+thal,"Thallium scintigraphy (3 normal, 6 fixed, 7 reversible defect)",categorical/binary,yes,no,3,-

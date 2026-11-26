@@ -1,0 +1,10 @@
+Quantity,D1,D2
+OOF F1 (RF / XGB / LR),0.803 ± 0.017 / 0.805 ± 0.018 / 0.825 ± 0.014,0.882 ± 0.008 / 0.883 ± 0.008 / 0.872 ± 0.006
+F1-W weights (RF / XGB / LR),0.330 ± 0.004 / 0.331 ± 0.004 / 0.339 ± 0.004,0.335 ± 0.002 / 0.335 ± 0.001 / 0.331 ± 0.001
+Opt-W weights (RF / XGB / LR),0.15 ± 0.17 / 0.25 ± 0.19 / 0.61 ± 0.21,0.24 ± 0.13 / 0.67 ± 0.13 / 0.08 ± 0.09
+AHEM-LC selected k (counts),"{20: 29, 10: 17, 40: 4}","{20: 14, 40: 5, 10: 31}"
+AHEM-LC selected gamma (counts),"{4.0: 31, 1.0: 5, 2.0: 5, 0.0: 9}","{4.0: 43, 0.0: 3, 1.0: 2, 2.0: 2}"
+AHEM-LC mean per-patient weight (RF / XGB / LR),0.317 ± 0.022 / 0.350 ± 0.039 / 0.333 ± 0.027,0.325 ± 0.021 / 0.375 ± 0.025 / 0.301 ± 0.029
+"AHEM-LC per-patient weight range RF [min, max] (mean over folds)","[0.137, 0.491]","[0.072, 0.693]"
+"AHEM-LC per-patient weight range LR [min, max] (mean over folds)","[0.134, 0.565]","[0.050, 0.733]"
+AHEM-LC within-fold SD of per-patient weights,0.093,0.122

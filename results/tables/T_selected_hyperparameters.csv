@@ -1,0 +1,15 @@
+dataset,model,configs_searched,most_selected_config,selected_in_folds
+D1,LR,4,"{""C"": 0.1}",41/50
+D1,RF,12,"{""max_depth"": null, ""max_features"": ""sqrt"", ""min_samples_leaf"": 3, ""n_estimators"": 300}",10/50
+D1,XGB,12,"{""learning_rate"": 0.03, ""max_depth"": 2, ""n_estimators"": 300, ""subsample"": 0.8}",41/50
+D1,SVM,6,"{""C"": 1.0, ""gamma"": 0.01}",48/50
+D1,KNN,6,"{""n_neighbors"": 21, ""weights"": ""distance""}",44/50
+D1,DT,6,"{""max_depth"": 3, ""min_samples_leaf"": 5}",31/50
+D1,CatBoost,1,"{""depth"": 4, ""iterations"": 300, ""learning_rate"": 0.05}",50/50
+D2,LR,4,"{""C"": 0.1}",30/50
+D2,RF,12,"{""max_depth"": 7, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 300}",28/50
+D2,XGB,12,"{""learning_rate"": 0.03, ""max_depth"": 2, ""n_estimators"": 300, ""subsample"": 0.8}",27/50
+D2,SVM,6,"{""C"": 1.0, ""gamma"": ""scale""}",25/50
+D2,KNN,6,"{""n_neighbors"": 21, ""weights"": ""distance""}",49/50
+D2,DT,6,"{""max_depth"": 3, ""min_samples_leaf"": 1}",33/50
+D2,CatBoost,1,"{""depth"": 4, ""iterations"": 300, ""learning_rate"": 0.05}",50/50

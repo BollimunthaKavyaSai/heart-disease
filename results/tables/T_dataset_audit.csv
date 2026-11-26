@@ -1,0 +1,8 @@
+dataset,rows,features,positives,negatives,prevalence_%,rows_with_missing,missing_cells,exact_duplicate_rows
+D1 Cleveland (UCI processed),303,13,139,164,45.9,6,6,0
+D2 Kaggle comprehensive (as downloaded),1190,11,629,561,52.9,173,174,272
+D2 Kaggle comprehensive (de-duplicated),918,11,508,410,55.3,173,174,0
+UCI Cleveland (11 shared features),303,11,139,164,45.9,0,0,0
+UCI Hungary (11 shared features),294,11,106,188,36.1,199,225,1
+UCI Switzerland (11 shared features),123,11,115,8,93.5,123,226,0
+UCI VA (11 shared features),200,11,149,51,74.5,136,384,1

@@ -1,0 +1,19 @@
+dataset,model,fit_s,predict_ms_per_patient
+D1,LR,0.143 ± 0.046,0.396 ± 0.197
+D1,RF,1.876 ± 0.453,2.198 ± 1.040
+D1,XGB,0.337 ± 0.102,0.526 ± 0.331
+D1,SVM,0.248 ± 0.214,0.619 ± 0.651
+D1,KNN,0.201 ± 0.150,0.601 ± 0.481
+D1,DT,0.255 ± 0.243,0.705 ± 0.670
+D1,CatBoost,2.157 ± 1.167,0.890 ± 0.589
+D1,Ensemble members total (RF+XGB+LR),2.356 ± 0.519,
+D1,All combiners incl. AHEM-LC fitting (on OOF),2.076 ± 1.258,
+D2,LR,0.353 ± 0.167,0.199 ± 0.137
+D2,RF,2.650 ± 0.747,0.991 ± 0.288
+D2,XGB,0.756 ± 0.279,0.310 ± 0.210
+D2,SVM,0.751 ± 0.315,0.349 ± 0.148
+D2,KNN,0.355 ± 0.159,0.258 ± 0.144
+D2,DT,0.381 ± 0.274,0.209 ± 0.211
+D2,CatBoost,3.347 ± 1.408,0.411 ± 0.311
+D2,Ensemble members total (RF+XGB+LR),3.759 ± 1.109,
+D2,All combiners incl. AHEM-LC fitting (on OOF),2.834 ± 1.303,

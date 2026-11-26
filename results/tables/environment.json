@@ -1,0 +1,13 @@
+{
+  "python": "3.11.9",
+  "os": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "scikit-learn": "1.8.0",
+  "xgboost": "3.2.0",
+  "imbalanced-learn": "0.14.1",
+  "catboost": "1.2.10",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "scipy": "1.17.1",
+  "threads_per_model": 1
+}

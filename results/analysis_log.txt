@@ -1,0 +1,28 @@
+                                dataset  rows  features  positives  negatives  prevalence_%  rows_with_missing  missing_cells  exact_duplicate_rows
+           D1 Cleveland (UCI processed)   303        13        139        164          45.9                  6              6                     0
+D2 Kaggle comprehensive (as downloaded)  1190        11        629        561          52.9                173            174                   272
+D2 Kaggle comprehensive (de-duplicated)   918        11        508        410          55.3                173            174                     0
+     UCI Cleveland (11 shared features)   303        11        139        164          45.9                  0              0                     0
+       UCI Hungary (11 shared features)   294        11        106        188          36.1                199            225                     1
+   UCI Switzerland (11 shared features)   123        11        115          8          93.5                123            226                     0
+            UCI VA (11 shared features)   200        11        149         51          74.5                136            384                     1
+{
+  "kaggle_rows": 1190,
+  "kaggle_rows_matching_some_uci_row": 1190,
+  "kaggle_rows_matching_no_uci_row": 0,
+  "matched_by_centre": {
+    "Cleveland": 573,
+    "Hungary": 294,
+    "VA": 200,
+    "Switzerland": 121,
+    "Switzerland|VA": 2
+  },
+  "kaggle_exact_duplicate_rows": 272,
+  "kaggle_rows_after_dedup": 918,
+  "D1_patients_present_in_D2_dedup": 303,
+  "D2_dedup_rows_not_from_cleveland": 615,
+  "uci_rows_with_missing_shared_features": 389,
+  "note": "Kaggle file contains no missing values although the UCI sources do; values were filled by an undocumented procedure (and cholesterol=0 encodes missing). The Kaggle dataset = Cleveland + Hungary + Switzerland + VA + Statlog(270, a re-coded Cleveland subset)."
+}
+analysis complete
+extra analysis complete
