@@ -14,6 +14,8 @@ Cleveland,Hungary,LR,0.8869,0.1271
 Cleveland,Hungary,RF,0.9004,0.1223
 Cleveland,Hungary,XGB,0.8938,0.1281
 Cleveland,Hungary,SVM,0.8941,0.1224
+Cleveland,Hungary,KNN,0.8808,0.1336
+Cleveland,Hungary,DT,0.8688,0.1301
 Cleveland,Hungary,CatBoost,0.8912,0.1332
 Cleveland,Hungary,SoftVote,0.8955,0.1235
 Cleveland,Hungary,F1-W,0.8956,0.1235
@@ -34,6 +36,8 @@ Cleveland,Switzerland,LR,0.7804,0.1557
 Cleveland,Switzerland,RF,0.7511,0.1697
 Cleveland,Switzerland,XGB,0.788,0.15
 Cleveland,Switzerland,SVM,0.7804,0.1572
+Cleveland,Switzerland,KNN,0.813,0.1527
+Cleveland,Switzerland,DT,0.75,0.1502
 Cleveland,Switzerland,CatBoost,0.7815,0.1792
 Cleveland,Switzerland,SoftVote,0.7837,0.1525
 Cleveland,Switzerland,F1-W,0.7837,0.1525
@@ -54,6 +58,8 @@ Cleveland,VA,LR,0.7314,0.1844
 Cleveland,VA,RF,0.7381,0.1883
 Cleveland,VA,XGB,0.7308,0.1835
 Cleveland,VA,SVM,0.7468,0.1908
+Cleveland,VA,KNN,0.7318,0.1842
+Cleveland,VA,DT,0.6747,0.2348
 Cleveland,VA,CatBoost,0.7131,0.2022
 Cleveland,VA,SoftVote,0.7359,0.1818
 Cleveland,VA,F1-W,0.7358,0.1818
@@ -74,6 +80,8 @@ Hungary+Switzerland+VA,Cleveland,LR,0.8488,0.1632
 Hungary+Switzerland+VA,Cleveland,RF,0.8434,0.1707
 Hungary+Switzerland+VA,Cleveland,XGB,0.8441,0.1575
 Hungary+Switzerland+VA,Cleveland,SVM,0.8376,0.1849
+Hungary+Switzerland+VA,Cleveland,KNN,0.8425,0.1652
+Hungary+Switzerland+VA,Cleveland,DT,0.7836,0.1926
 Hungary+Switzerland+VA,Cleveland,CatBoost,0.8369,0.1683
 Hungary+Switzerland+VA,Cleveland,SoftVote,0.8487,0.16
 Hungary+Switzerland+VA,Cleveland,F1-W,0.8485,0.16
@@ -94,6 +102,8 @@ Cleveland+Switzerland+VA,Hungary,LR,0.9019,0.1247
 Cleveland+Switzerland+VA,Hungary,RF,0.8848,0.1483
 Cleveland+Switzerland+VA,Hungary,XGB,0.8746,0.1464
 Cleveland+Switzerland+VA,Hungary,SVM,0.8867,0.1402
+Cleveland+Switzerland+VA,Hungary,KNN,0.868,0.1484
+Cleveland+Switzerland+VA,Hungary,DT,0.8033,0.1957
 Cleveland+Switzerland+VA,Hungary,CatBoost,0.8634,0.1601
 Cleveland+Switzerland+VA,Hungary,SoftVote,0.891,0.1367
 Cleveland+Switzerland+VA,Hungary,F1-W,0.8906,0.1369
@@ -114,6 +124,8 @@ Cleveland+Hungary+VA,Switzerland,LR,0.7446,0.1938
 Cleveland+Hungary+VA,Switzerland,RF,0.7641,0.186
 Cleveland+Hungary+VA,Switzerland,XGB,0.7641,0.1758
 Cleveland+Hungary+VA,Switzerland,SVM,0.7543,0.1957
+Cleveland+Hungary+VA,Switzerland,KNN,0.8207,0.1648
+Cleveland+Hungary+VA,Switzerland,DT,0.6125,0.208
 Cleveland+Hungary+VA,Switzerland,CatBoost,0.7457,0.1971
 Cleveland+Hungary+VA,Switzerland,SoftVote,0.7598,0.1824
 Cleveland+Hungary+VA,Switzerland,F1-W,0.7598,0.1825
@@ -134,6 +146,8 @@ Cleveland+Hungary+Switzerland,VA,LR,0.7477,0.1637
 Cleveland+Hungary+Switzerland,VA,RF,0.7173,0.1714
 Cleveland+Hungary+Switzerland,VA,XGB,0.7259,0.181
 Cleveland+Hungary+Switzerland,VA,SVM,0.7375,0.1657
+Cleveland+Hungary+Switzerland,VA,KNN,0.7331,0.1673
+Cleveland+Hungary+Switzerland,VA,DT,0.6795,0.205
 Cleveland+Hungary+Switzerland,VA,CatBoost,0.7202,0.1799
 Cleveland+Hungary+Switzerland,VA,SoftVote,0.736,0.168
 Cleveland+Hungary+Switzerland,VA,F1-W,0.736,0.1681

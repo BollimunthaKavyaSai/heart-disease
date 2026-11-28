@@ -6,7 +6,7 @@
 import sys
 import time
 
-from src import audit, analysis, analysis_extra, dynamic, experiments, protocol_figure
+from src import audit, analysis, analysis_extra, diverse, diverse_external_ci, dynamic, experiments, optimised, protocol_figure
 
 if __name__ == "__main__":
     steps = sys.argv[1:] or ["audit", "experiments", "analysis"]
@@ -22,4 +22,8 @@ if __name__ == "__main__":
             analysis.run()
             analysis_extra.run()
             dynamic.run()          # dynamic-selection baselines, ablations, adaptivity diagnostics
+            diverse.run()          # diversity-enhanced AHEM-LC (view-specialist members)
+            diverse_external_ci.run()
+            optimised.run()        # Optuna-tuned and full-pool AHEM-LC
+            dynamic.external_robustness()   # robustness summary over every externally evaluated method
         print(f"== {s}: {time.time() - t:.0f}s")

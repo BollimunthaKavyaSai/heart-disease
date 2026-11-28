@@ -1,0 +1,10 @@
+comparison,mean external AUC difference,95% bootstrap CI,P(difference ≤ 0)
+AHEM-LC-DV − LR,0.0062,"[-0.0063, 0.0168]",0.148
+AHEM-LC-DV − RF,0.0123,"[0.0014, 0.0264]",0.0115
+AHEM-LC-DV − XGB,0.0091,"[-0.0047, 0.0216]",0.083
+AHEM-LC-DV − SVM,0.0068,"[-0.0041, 0.0183]",0.12
+AHEM-LC-DV − CatBoost,0.019,"[0.0045, 0.0318]",0.005
+AHEM-LC-DV − SoftVote,0.0049,"[-0.0012, 0.0110]",0.052
+AHEM-LC-DV − F1-W,0.005,"[-0.0011, 0.0111]",0.049
+AHEM-LC-DV − Stacking,0.0123,"[0.0048, 0.0211]",0.001
+AHEM-LC-DV − AHEM-LC,0.0046,"[-0.0019, 0.0109]",0.078

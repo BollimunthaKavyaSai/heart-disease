@@ -203,7 +203,7 @@ def adaptivity_diagnostics(f, y_te):
 # ----------------------------------------------------------------------------- run
 NEW = ["OLA", "LCA", "KNORA-E", "KNORA-U", "LC-acc", "LC-global", "LC-random", "LC-fixed",
        "SoftVote-7", "Stacking-7", "AHEM-LC-7"]
-REF = ["LR", "RF", "XGB", "SVM", "CatBoost", "SoftVote", "F1-W", "Stacking", "AHEM-LC"]
+REF = ["LR", "RF", "XGB", "SVM", "KNN", "DT", "CatBoost", "SoftVote", "F1-W", "Stacking", "AHEM-LC"]
 
 
 def _metrics_row(y, p_oof, y_oof, p, tag, method, rep, fold):
@@ -327,25 +327,28 @@ def run():
                              ).to_csv(TAB / "S_lc7_selections.csv")
     X = run_external()
     X.round(4).to_csv(TAB / "T_dynamic_external.csv", index=False)
-    external_robustness()
     print("dynamic analysis complete")
 
 
 def external_robustness():
-    """Descriptive robustness across the seven external settings (higher mean AUC and
-    smaller shortfall from the best method in each setting are better)."""
-    X = pd.read_csv(TAB / "T_dynamic_external.csv")
+    """Descriptive robustness across the seven external settings for EVERY method
+    evaluated externally (baselines, dynamic selection and all AHEM-LC variants)."""
+    parts = [pd.read_csv(TAB / "T_dynamic_external.csv")]
+    for extra in ["T_diverse_external.csv", "T_optimised_external.csv"]:
+        if (TAB / extra).exists():
+            parts.append(pd.read_csv(TAB / extra)[["train", "test", "method", "roc_auc"]])
+    X = pd.concat(parts).drop_duplicates(["train", "test", "method"])
+    X = X[~X.method.str.startswith("LR-V")]                    # single-view specialists are components, not methods
     X["setting"] = X.train + " -> " + X.test
-    P = X.pivot(index="method", columns="setting", values="roc_auc")
+    P = X.pivot(index="method", columns="setting", values="roc_auc").dropna()
     short = P.max(0) - P
     R = pd.DataFrame({"mean ROC-AUC": P.mean(1), "mean shortfall from best": short.mean(1),
                       "worst-case shortfall": short.max(1),
-                      "mean rank (of 20)": P.rank(ascending=False).mean(1)})
+                      f"mean rank (of {len(P)})": P.rank(ascending=False).mean(1)})
     R = R.sort_values("mean ROC-AUC", ascending=False).round(4)
     R.index.name = "Method"
     R.reset_index().to_csv(TAB / "T_external_robustness.csv", index=False)
     return R
-
 
 if __name__ == "__main__":
     run()
