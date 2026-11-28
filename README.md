@@ -35,7 +35,8 @@ Outputs: `results/tables/*.csv`, `results/figures/*.png|pdf` (600 dpi), `results
 `src/data.py` loading/harmonisation · `src/audit.py` dataset audit and provenance ·
 `src/pipeline.py` preprocessing, models and search spaces · `src/ensembles.py` hard/soft/fixed/metric-weighted/
 optimised/stacking/AHEM-LC · `src/core.py` one nested development-evaluation cycle ·
-`src/experiments.py` protocols · `src/stats.py` statistical tests · `src/analysis.py` tables and figures.
+`src/experiments.py` protocols · `src/stats.py` statistical tests · `src/analysis.py`, `src/analysis_extra.py` tables and figures ·
+`src/dynamic.py` dynamic-selection baselines (OLA, LCA, KNORA-E, KNORA-U), AHEM-LC ablations, seven-learner AHEM-LC and adaptivity diagnostics.
 
 ## Getting the Kaggle file
 Download heart_statlog_cleveland_hungary_final.csv from IEEE DataPort (doi:10.21227/dz4t-cm36) or Kaggle (Heart Disease Dataset (Comprehensive)) and place it in data/raw/kaggle/.

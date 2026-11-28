@@ -6,7 +6,7 @@
 import sys
 import time
 
-from src import audit, analysis, experiments
+from src import audit, analysis, analysis_extra, dynamic, experiments, protocol_figure
 
 if __name__ == "__main__":
     steps = sys.argv[1:] or ["audit", "experiments", "analysis"]
@@ -18,5 +18,8 @@ if __name__ == "__main__":
             for p in ["holdout", "original", "external", "cv", "resampling"]:
                 getattr(experiments, f"protocol_{p}")()
         elif s == "analysis":
+            protocol_figure.run()
             analysis.run()
+            analysis_extra.run()
+            dynamic.run()          # dynamic-selection baselines, ablations, adaptivity diagnostics
         print(f"== {s}: {time.time() - t:.0f}s")
