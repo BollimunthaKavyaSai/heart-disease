@@ -1,13 +1,13 @@
 """Fig. 1: leakage-free evaluation design (drawn with matplotlib, no external tools).
 
-Drawn at its printed size (17.5 cm wide) so that box text prints at 7-8 pt.
+Drawn at its printed size (17.5 cm wide) so that box text prints at 7.5-8 pt.
 """
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 from .plotting import save, style
 
-FS = 7.0
+FS = 7.5
 
 
 def box(ax, x, y, w, h, text, fc, ec="#333", fs=FS, bold=False):
@@ -33,7 +33,7 @@ def run():
     # development box
     ax.add_patch(FancyBboxPatch((3.6, 0.3), 6.8, 6.85, boxstyle="round,pad=0.02,rounding_size=0.15",
                                 fc="#F3FAF3", ec="#2E7D32", lw=1.4, ls="--"))
-    ax.text(7.0, 6.88, "DEVELOPMENT DATA ONLY (test labels never seen)", ha="center", fontsize=7.5,
+    ax.text(7.0, 6.88, "DEVELOPMENT DATA ONLY (test labels never seen)", ha="center", fontsize=8,
             fontweight="bold", color="#2E7D32")
     box(ax, 3.85, 5.5, 6.3, 1.05, "Pipeline fitted per fold:\nmedian/mode imputation → SMOTENC (fit only)\n→ standardise + one-hot → learner", "#FFFFFF")
     box(ax, 3.85, 4.15, 6.3, 1.05, "Inner stratified 5-fold CV: grid search\n(47 configurations, OOF log-loss) → out-of-fold probabilities\nof RF, XGB, LR (+ SVM, KNN, DT, CatBoost)", "#FFFFFF")

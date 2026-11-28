@@ -110,7 +110,7 @@ def dca(tag):
     ax.set_ylim(-0.05, max(prev, 0.05) + 0.05)
     ax.set(xlabel="Threshold probability", ylabel="Net benefit",
            title=f"{tag}: decision curves (pooled out-of-sample predictions)")
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=8)
     save(fig, f"F_dca_{tag}")
     return T
 
@@ -146,9 +146,9 @@ def ci_barchart(tag, df):
         cols = [PALETTE.get(m, "#bbb") for m in ms]
         b = ax.bar(range(len(ms)), means, yerr=[los, his], color=cols, capsize=3, alpha=.9)
         for i, v in enumerate(means):
-            ax.text(i, v + his[i] + 0.012, f"{v:.3f}", ha="center", va="bottom", fontsize=6.5, rotation=90)
+            ax.text(i, v + his[i] + 0.012, f"{v:.3f}", ha="center", va="bottom", fontsize=7.5, rotation=90)
         ax.set_xticks(range(len(ms)), [dn(m).replace(" (proposed)", "*").replace(" (AHEM v1)", "").replace(" (equal)", "")
-                                       for m in ms], rotation=50, ha="right", fontsize=7)
+                                       for m in ms], rotation=50, ha="right", fontsize=7.5)
         lo_lim = min(m - l for m, l in zip(means, los))
         ax.set_ylim(max(0, lo_lim - 0.08), min(1.08, max(m + h for m, h in zip(means, his)) + 0.11))
         ax.set_title(lab)

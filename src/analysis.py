@@ -200,7 +200,7 @@ def cv_figures(df, d, tag):
                       rotation=40, ha="right")
         ax.set_ylabel({"roc_auc": "ROC-AUC", "balanced_accuracy": "Balanced accuracy (t = 0.5)"}[k])
         for i, x in enumerate(data):
-            ax.text(i + 1, ax.get_ylim()[0] if False else np.max(x) + 0.004, f"{np.mean(x):.3f}", ha="center", fontsize=6.5, rotation=90, va="bottom")
+            ax.text(i + 1, ax.get_ylim()[0] if False else np.max(x) + 0.004, f"{np.mean(x):.3f}", ha="center", fontsize=7.5, rotation=90, va="bottom")
     fig.suptitle(f"{tag}: 10 x 5-fold nested CV (50 outer test folds); * = proposed")
     save(fig, f"F_cv_distribution_{tag}")
 
@@ -234,8 +234,8 @@ def curves(y, pooled, title, name):
     axes[2].set(xlabel="Mean predicted probability", ylabel="Observed frequency", title="Calibration (Brier / slope)")
     for a in axes:
         a.set_aspect("equal", adjustable="box"); a.set_xlim(-0.02, 1.02); a.set_ylim(-0.02, 1.02)
-        a.title.set_fontsize(8.5)
-        a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), fontsize=7, handlelength=1.5)
+        a.title.set_fontsize(9)
+        a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), fontsize=7.5, handlelength=1.5)
     fig.suptitle(title)
     save(fig, f"F_curves_{name}")
 
@@ -287,10 +287,10 @@ def confusion_figure(cms, tag, n):
         ax.imshow(M, cmap="Blues", vmin=0, vmax=M.max() * 1.3)
         for i in range(2):
             for j in range(2):
-                ax.text(j, i, f"{M[i, j]}\n({100 * M[i, j] / M[i].sum():.1f}%)", ha="center", va="center", fontsize=7.5)
+                ax.text(j, i, f"{M[i, j]}\n({100 * M[i, j] / M[i].sum():.1f}%)", ha="center", va="center", fontsize=8)
         ax.set_xticks([0, 1], ["Pred 0", "Pred 1"]); ax.set_yticks([0, 1], ["True 0", "True 1"])
         lbl = dn(key[0]).replace(" (proposed)", "").replace(" (equal)", "") + ("\n(sensitivity-constrained t)" if key[1] != "0.5" else "\n(t = 0.5)")
-        ax.set_title(lbl, fontsize=7.5)
+        ax.set_title(lbl, fontsize=8)
     fig.suptitle(f"{tag} locked hold-out test set (n = {n}); row percentages")
     save(fig, f"F_confusion_{tag}")
 
@@ -318,7 +318,7 @@ def threshold_analysis(H, tag):
         ax.axvline(0.5, color="k", ls=":", lw=1)
         ax.axvline(v["thr_sens"], color="#C21E25", ls="--", lw=1.4, label=f"OOF-selected t = {v['thr_sens']:.2f}")
         ax.set(xlabel="Decision threshold", title=f"{tag}: AHEM-LC, {part}")
-    axes[0].set_ylabel("Metric value"); axes[1].legend(loc="center right", fontsize=7)
+    axes[0].set_ylabel("Metric value"); axes[1].legend(loc="center right", fontsize=8)
     save(fig, f"F_threshold_{tag}")
     return T
 
@@ -375,11 +375,11 @@ def external_figure(T):
         key = {"SoftVote (equal)": "SoftVote", "AHEM-LC (proposed)": "AHEM-LC"}.get(m, m)
         bars = ax.bar(np.arange(len(tests)) + (i - 2.5) * w, vals, w, label=m, color=PALETTE.get(key))
         if m.startswith("AHEM"):
-            ax.bar_label(bars, fmt="%.2f", fontsize=6.5, padding=1)
+            ax.bar_label(bars, fmt="%.2f", fontsize=7.5, padding=1)
     labels = [f"{'Cleveland' if a == 'Cleveland' else 'Other 3'}\n→ {b}" for a, b in tests]
-    ax.set_xticks(range(len(tests)), labels, fontsize=7.5)
+    ax.set_xticks(range(len(tests)), labels, fontsize=8)
     ax.set_ylabel("ROC-AUC on external centre"); ax.set_ylim(0.5, 1.0)
-    ax.legend(ncol=3, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, 1.2))
+    ax.legend(ncol=3, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, 1.22))
     ax.set_title("Cross-institution validation (11 shared features; no patient overlap)", pad=32)
     save(fig, "F_external_auc")
 
@@ -397,7 +397,7 @@ def original_figure():
     pct = (D.AHEM_original_acc < s42.AHEM_original_acc).mean() * 100
     ax.set(xlabel="Test accuracy (original pipeline, 61 test patients)", ylabel="Number of splits",
            title=f"Split-to-split variability (seed 42 is above {pct:.0f}% of splits)")
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=8)
     save(fig, "F_original_split_variability")
     summ = D.drop(columns="seed").agg(["mean", "std", "min", "max"]).T
     summ["seed42"] = s42.drop("seed")
@@ -472,7 +472,7 @@ def run():
         ax.axvline(1 / 3, color="k", ls=":", label="uniform 1/3")
         ax.set(xlabel="Per-patient weight assigned by AHEM-LC", ylabel="Patients",
                title=f"{tag}: patient-level adaptive weights (repetition 1)")
-        ax.legend(fontsize=7)
+        ax.legend(fontsize=8)
         save(fig, f"F_lc_weights_{tag}")
         out[tag] = df
     if tests:

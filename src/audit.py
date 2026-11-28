@@ -134,7 +134,7 @@ def run():
     ax.set_yticks(range(len(mm)), mm.index)
     for i in range(mm.shape[0]):
         for j in range(mm.shape[1]):
-            ax.text(j, i, f"{mm.values[i, j]:.0f}", ha="center", va="center", fontsize=7)
+            ax.text(j, i, f"{mm.values[i, j]:.0f}", ha="center", va="center", fontsize=7.5)
     fig.colorbar(im, ax=ax, label="% missing")
     ax.set_title("Missing values by centre (UCI sources; chol/BP = 0 treated as missing)")
     save(fig, "F_missingness_by_centre")
