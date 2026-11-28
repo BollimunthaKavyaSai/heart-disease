@@ -102,15 +102,15 @@ def dca(tag):
             r[dn(m)] = net_benefit(y, p, pt)
         rows.append(r)
     T = pd.DataFrame(rows)
-    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    fig, ax = plt.subplots(figsize=(5.4, 3.3))
     ax.plot(pts, T.treat_all, color="#999", ls="--", label="Treat all")
     ax.axhline(0, color="k", lw=1, label="Treat none")
     for m in ["LR", "RF", "XGB", "SoftVote", "AHEM-LC", "AHEM-LC (Platt)"]:
-        ax.plot(pts, T[dn(m)], lw=2.4 if "AHEM" in m else 1.3, color=PALETTE.get(m, "#333"), label=dn(m))
+        ax.plot(pts, T[dn(m)], lw=1.9 if "AHEM" in m else 1.0, color=PALETTE.get(m, "#333"), label=dn(m))
     ax.set_ylim(-0.05, max(prev, 0.05) + 0.05)
     ax.set(xlabel="Threshold probability", ylabel="Net benefit",
-           title=f"{tag}: decision-curve analysis (pooled out-of-sample predictions)")
-    ax.legend(fontsize=9)
+           title=f"{tag}: decision curves (pooled out-of-sample predictions)")
+    ax.legend(fontsize=7)
     save(fig, f"F_dca_{tag}")
     return T
 
@@ -136,7 +136,7 @@ def ci_barchart(tag, df):
     ms = ["LR", "RF", "XGB", "SVM", "CatBoost", "HardVote", "SoftVote", "F1-W", "Opt-W", "Stacking", "AHEM-LC"]
     mets = [("roc_auc", "ROC-AUC"), ("balanced_accuracy", "Balanced acc."), ("sensitivity", "Sensitivity"),
             ("specificity", "Specificity"), ("f1", "F1"), ("mcc", "MCC")]
-    fig, axes = plt.subplots(2, 3, figsize=(15, 7.5))
+    fig, axes = plt.subplots(3, 2, figsize=(6.9, 7.6))
     for ax, (k, lab) in zip(axes.ravel(), mets):
         means, los, his = [], [], []
         for m in ms:
@@ -146,11 +146,11 @@ def ci_barchart(tag, df):
         cols = [PALETTE.get(m, "#bbb") for m in ms]
         b = ax.bar(range(len(ms)), means, yerr=[los, his], color=cols, capsize=3, alpha=.9)
         for i, v in enumerate(means):
-            ax.text(i, v + his[i] + 0.005, f"{v:.3f}", ha="center", fontsize=7.5, rotation=90)
+            ax.text(i, v + his[i] + 0.012, f"{v:.3f}", ha="center", va="bottom", fontsize=6.5, rotation=90)
         ax.set_xticks(range(len(ms)), [dn(m).replace(" (proposed)", "*").replace(" (AHEM v1)", "").replace(" (equal)", "")
-                                       for m in ms], rotation=55, ha="right", fontsize=9)
+                                       for m in ms], rotation=50, ha="right", fontsize=7)
         lo_lim = min(m - l for m, l in zip(means, los))
-        ax.set_ylim(max(0, lo_lim - 0.08), min(1.05, max(m + h for m, h in zip(means, his)) + 0.09))
+        ax.set_ylim(max(0, lo_lim - 0.08), min(1.08, max(m + h for m, h in zip(means, his)) + 0.11))
         ax.set_title(lab)
     fig.suptitle(f"{tag}: mean and corrected 95% CI over 50 outer folds (threshold 0.5); * = proposed")
     save(fig, f"F_cv_ci_bars_{tag}")

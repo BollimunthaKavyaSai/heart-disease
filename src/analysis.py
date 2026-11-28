@@ -176,13 +176,13 @@ def cv_importance(d, tag, style_fig=True):
                       "top3_frequency": (ranks <= 3).mean().values}).sort_values("mean_auc_drop", ascending=False)
     t["dataset"] = tag
     t["kendall_W"] = W
-    fig, ax = plt.subplots(figsize=(6.5, 0.38 * len(t) + 1.2))
+    fig, ax = plt.subplots(figsize=(5.6, 0.26 * len(t) + 1.0))
     tt = t.iloc[::-1]
     ax.barh(tt.feature, tt.mean_auc_drop, xerr=tt.sd, color="#E15759", alpha=.85, capsize=3)
     for i, (v, s) in enumerate(zip(tt.mean_auc_drop, tt.sd)):
-        ax.text(max(v + s, 0) + 0.002, i, f"{v:.3f}", va="center", fontsize=10)
+        ax.text(max(v + s, 0) + 0.002, i, f"{v:.3f}", va="center", fontsize=7.5)
     ax.set_xlabel("Mean drop in ROC-AUC when permuted (± SD, 50 outer folds)")
-    ax.set_title(f"{tag}: permutation importance of the complete AHEM-LC ensemble\n(Kendall's W = {W:.2f})")
+    ax.set_title(f"{tag}: permutation importance, complete AHEM-LC ensemble (Kendall's W = {W:.2f})")
     save(fig, f"F_importance_{tag}")
     return t
 
@@ -190,17 +190,17 @@ def cv_importance(d, tag, style_fig=True):
 def cv_figures(df, d, tag):
     # --- distribution of AUC and balanced accuracy over 50 outer folds
     ms = ["LR", "RF", "XGB", "CatBoost", "SVM", "SoftVote", "F1-W", "Opt-W", "Stacking", "AHEM-LC"]
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 3.4))
     for ax, k in zip(axes, ["roc_auc", "balanced_accuracy"]):
         data = [df[(df.method == m) & (df.op == "0.5")][k].values for m in ms]
-        bp = ax.boxplot(data, patch_artist=True, showmeans=True, meanprops=dict(marker="D", markerfacecolor="k", markersize=4))
+        bp = ax.boxplot(data, patch_artist=True, showmeans=True, meanprops=dict(marker="D", markerfacecolor="k", markersize=3), flierprops=dict(markersize=3))
         for patch, m in zip(bp["boxes"], ms):
             patch.set_facecolor(PALETTE.get(m, "#ccc")); patch.set_alpha(.75)
         ax.set_xticks(range(1, len(ms) + 1), [dn(m).replace(" (proposed)", "*").replace(" (AHEM v1)", "") for m in ms],
                       rotation=40, ha="right")
         ax.set_ylabel({"roc_auc": "ROC-AUC", "balanced_accuracy": "Balanced accuracy (t = 0.5)"}[k])
         for i, x in enumerate(data):
-            ax.text(i + 1, ax.get_ylim()[0] if False else np.max(x) + 0.004, f"{np.mean(x):.3f}", ha="center", fontsize=8.5)
+            ax.text(i + 1, ax.get_ylim()[0] if False else np.max(x) + 0.004, f"{np.mean(x):.3f}", ha="center", fontsize=6.5, rotation=90, va="bottom")
     fig.suptitle(f"{tag}: 10 x 5-fold nested CV (50 outer test folds); * = proposed")
     save(fig, f"F_cv_distribution_{tag}")
 
@@ -213,27 +213,29 @@ def cv_figures(df, d, tag):
 
 def curves(y, pooled, title, name):
     ms = ["LR", "RF", "XGB", "SoftVote", "Stacking", "F1-W", "AHEM-LC"]
-    fig, axes = plt.subplots(1, 3, figsize=(16, 4.9))
+    fig, axes = plt.subplots(1, 3, figsize=(6.9, 3.2))
     for m in ms:
         p = pooled[m]
         fpr, tpr, _ = roc_curve(y, p)
-        lw = 2.6 if m == "AHEM-LC" else 1.4
-        axes[0].plot(fpr, tpr, lw=lw, color=PALETTE.get(m), label=f"{dn(m)}  AUC={roc_auc_score(y, p):.3f}")
+        lw = 2.0 if m == "AHEM-LC" else 1.0
+        axes[0].plot(fpr, tpr, lw=lw, color=PALETTE.get(m), label=f"{dn(m)}: {roc_auc_score(y, p):.3f}")
         pr, rc, _ = precision_recall_curve(y, p)
         from sklearn.metrics import average_precision_score
-        axes[1].plot(rc, pr, lw=lw, color=PALETTE.get(m), label=f"{dn(m)}  AP={average_precision_score(y, p):.3f}")
+        axes[1].plot(rc, pr, lw=lw, color=PALETTE.get(m), label=f"{dn(m)}: {average_precision_score(y, p):.3f}")
     for m in ["LR", "RF", "XGB", "AHEM-LC", "AHEM-LC (Platt)"]:
         fr, mp = calibration_curve(y, pooled[m], n_bins=8, strategy="quantile")
         cm = all_metrics(y, pooled[m])
-        axes[2].plot(mp, fr, marker="o", lw=2 if "AHEM" in m else 1.2, color=PALETTE.get(m, "#555"),
-                     label=f"{dn(m)}  Brier={cm['brier']:.3f}, slope={cm['cal_slope']:.2f}")
+        axes[2].plot(mp, fr, marker="o", ms=3, lw=1.8 if "AHEM" in m else 1.0, color=PALETTE.get(m, "#555"),
+                     label=f"{dn(m)}: {cm['brier']:.3f} / {cm['cal_slope']:.2f}")
     axes[0].plot([0, 1], [0, 1], "k:", lw=1); axes[2].plot([0, 1], [0, 1], "k:", lw=1)
-    axes[0].set(xlabel="1 - specificity", ylabel="Sensitivity", title="ROC")
+    axes[0].set(xlabel="1 − specificity", ylabel="Sensitivity", title="ROC (legend: AUC)")
     axes[1].axhline(y.mean(), color="k", ls=":", lw=1)
-    axes[1].set(xlabel="Recall (sensitivity)", ylabel="Precision (PPV)", title="Precision-recall")
-    axes[2].set(xlabel="Mean predicted probability", ylabel="Observed frequency", title="Calibration")
+    axes[1].set(xlabel="Recall (sensitivity)", ylabel="Precision (PPV)", title="Precision–recall (legend: AP)")
+    axes[2].set(xlabel="Mean predicted probability", ylabel="Observed frequency", title="Calibration (Brier / slope)")
     for a in axes:
-        a.legend(loc="lower right" if a is not axes[1] else "lower left", fontsize=8.5)
+        a.set_aspect("equal", adjustable="box"); a.set_xlim(-0.02, 1.02); a.set_ylim(-0.02, 1.02)
+        a.title.set_fontsize(8.5)
+        a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), fontsize=7, handlelength=1.5)
     fig.suptitle(title)
     save(fig, f"F_curves_{name}")
 
@@ -278,17 +280,17 @@ def holdout_tables(H, tag):
 def confusion_figure(cms, tag, n):
     sel = [("RF", "0.5"), ("XGB", "0.5"), ("LR", "0.5"), ("SoftVote", "0.5"), ("Stacking", "0.5"),
            ("F1-W", "0.5"), ("AHEM-LC", "0.5"), ("AHEM-LC", f"sens>={SENS_TARGET:.2f} (OOF)")]
-    fig, axes = plt.subplots(2, 4, figsize=(14, 7))
+    fig, axes = plt.subplots(2, 4, figsize=(6.9, 4.4))
     for ax, key in zip(axes.ravel(), sel):
         tn, fp, fn, tp = cms[key]
         M = np.array([[tn, fp], [fn, tp]])
         ax.imshow(M, cmap="Blues", vmin=0, vmax=M.max() * 1.3)
         for i in range(2):
             for j in range(2):
-                ax.text(j, i, f"{M[i, j]}\n({100 * M[i, j] / M[i].sum():.1f}%)", ha="center", va="center", fontsize=12)
+                ax.text(j, i, f"{M[i, j]}\n({100 * M[i, j] / M[i].sum():.1f}%)", ha="center", va="center", fontsize=7.5)
         ax.set_xticks([0, 1], ["Pred 0", "Pred 1"]); ax.set_yticks([0, 1], ["True 0", "True 1"])
-        lbl = dn(key[0]) + ("\n(OOF sensitivity-constrained threshold)" if key[1] != "0.5" else "\n(threshold 0.5)")
-        ax.set_title(lbl, fontsize=11)
+        lbl = dn(key[0]).replace(" (proposed)", "").replace(" (equal)", "") + ("\n(sensitivity-constrained t)" if key[1] != "0.5" else "\n(t = 0.5)")
+        ax.set_title(lbl, fontsize=7.5)
     fig.suptitle(f"{tag} locked hold-out test set (n = {n}); row percentages")
     save(fig, f"F_confusion_{tag}")
 
@@ -305,18 +307,18 @@ def threshold_analysis(H, tag):
                          "specificity": m["specificity"], "fnr": m["fnr"], "precision": m["precision"],
                          "f1": m["f1"], "FN": m["fn"], "FP": m["fp"]})
     T = pd.DataFrame(rows)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 3.0), sharey=True)
     for ax, part in zip(axes, ["development OOF", "hold-out test"]):
         yy, pp = (r["y_oof"], v["p_oof"]) if part.startswith("dev") else (r["y_test"], v["p_test"])
         ts = np.linspace(0.02, 0.98, 97)
         ms = [threshold_metrics(yy, pp, t) for t in ts]
         for k, c in [("sensitivity", "#C21E25"), ("specificity", "#4C78A8"), ("precision", "#59A14F"),
                      ("f1", "#F28E2B"), ("fnr", "#888")]:
-            ax.plot(ts, [m[k] for m in ms], color=c, lw=2, label=k.upper() if k in ("f1", "fnr") else k.capitalize())
+            ax.plot(ts, [m[k] for m in ms], color=c, lw=1.4, label=k.upper() if k in ("f1", "fnr") else k.capitalize())
         ax.axvline(0.5, color="k", ls=":", lw=1)
         ax.axvline(v["thr_sens"], color="#C21E25", ls="--", lw=1.4, label=f"OOF-selected t = {v['thr_sens']:.2f}")
         ax.set(xlabel="Decision threshold", title=f"{tag}: AHEM-LC, {part}")
-    axes[0].set_ylabel("Metric value"); axes[1].legend(loc="center right", fontsize=9)
+    axes[0].set_ylabel("Metric value"); axes[1].legend(loc="center right", fontsize=7)
     save(fig, f"F_threshold_{tag}")
     return T
 
@@ -366,19 +368,19 @@ def external_figure(T):
     sub = T[(T.threshold_rule == "0.5")]
     tests = sub[["train", "test"]].drop_duplicates().values.tolist()
     ms = ["LR", "RF", "XGB", "SoftVote (equal)", "Stacking", "AHEM-LC (proposed)"]
-    fig, ax = plt.subplots(figsize=(12, 4.6))
+    fig, ax = plt.subplots(figsize=(6.9, 3.3))
     w = 0.13
     for i, m in enumerate(ms):
         vals = [sub[(sub.train == a) & (sub.test == b) & (sub.Method == m)].auc.values[0] for a, b in tests]
         key = {"SoftVote (equal)": "SoftVote", "AHEM-LC (proposed)": "AHEM-LC"}.get(m, m)
         bars = ax.bar(np.arange(len(tests)) + (i - 2.5) * w, vals, w, label=m, color=PALETTE.get(key))
         if m.startswith("AHEM"):
-            ax.bar_label(bars, fmt="%.3f", fontsize=8, padding=2)
+            ax.bar_label(bars, fmt="%.2f", fontsize=6.5, padding=1)
     labels = [f"{'Cleveland' if a == 'Cleveland' else 'Other 3'}\n→ {b}" for a, b in tests]
-    ax.set_xticks(range(len(tests)), labels, fontsize=10)
+    ax.set_xticks(range(len(tests)), labels, fontsize=7.5)
     ax.set_ylabel("ROC-AUC on external centre"); ax.set_ylim(0.5, 1.0)
-    ax.legend(ncol=6, fontsize=9, loc="upper center", bbox_to_anchor=(0.5, 1.13))
-    ax.set_title("Cross-institution validation (11 shared features; no patient appears in both train and test)", pad=30)
+    ax.legend(ncol=3, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, 1.2))
+    ax.set_title("Cross-institution validation (11 shared features; no patient overlap)", pad=32)
     save(fig, "F_external_auc")
 
 
@@ -386,7 +388,7 @@ def external_figure(T):
 def original_figure():
     D = pd.read_csv(RESULTS / "original_pipeline_100_splits.csv")
     s42 = D[D.seed == 42].iloc[0]
-    fig, ax = plt.subplots(figsize=(7.5, 4))
+    fig, ax = plt.subplots(figsize=(5.4, 3.1))
     ax.hist(D.AHEM_original_acc, bins=np.arange(0.70, 1.0, 1 / 61), color="#9ecae1", edgecolor="w")
     ax.axvline(s42.AHEM_original_acc, color="#C21E25", lw=2,
                label=f"seed 42 split used in submission: {s42.AHEM_original_acc:.3f}")
@@ -395,7 +397,7 @@ def original_figure():
     pct = (D.AHEM_original_acc < s42.AHEM_original_acc).mean() * 100
     ax.set(xlabel="Test accuracy (original pipeline, 61 test patients)", ylabel="Number of splits",
            title=f"Split-to-split variability (seed 42 is above {pct:.0f}% of splits)")
-    ax.legend(fontsize=9)
+    ax.legend(fontsize=7)
     save(fig, "F_original_split_variability")
     summ = D.drop(columns="seed").agg(["mean", "std", "min", "max"]).T
     summ["seed42"] = s42.drop("seed")
@@ -464,13 +466,13 @@ def run():
         # weight-distribution figure (patient-level adaptivity)
         f0 = [f for f in d["folds"] if f["rep"] == 0]
         w = np.vstack([np.asarray(f["methods"]["AHEM-LC"]["info"]["w_test"]) for f in f0])
-        fig, ax = plt.subplots(figsize=(6.5, 3.8))
+        fig, ax = plt.subplots(figsize=(5.2, 3.0))
         for j, m in enumerate(["RF", "XGB", "LR"]):
             ax.hist(w[:, j], bins=30, alpha=.6, color=PALETTE[m], label=f"{m} (mean {w[:, j].mean():.3f})")
         ax.axvline(1 / 3, color="k", ls=":", label="uniform 1/3")
         ax.set(xlabel="Per-patient weight assigned by AHEM-LC", ylabel="Patients",
                title=f"{tag}: patient-level adaptive weights (repetition 1)")
-        ax.legend(fontsize=9)
+        ax.legend(fontsize=7)
         save(fig, f"F_lc_weights_{tag}")
         out[tag] = df
     if tests:

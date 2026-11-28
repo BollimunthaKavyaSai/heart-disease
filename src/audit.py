@@ -118,7 +118,7 @@ def run():
     pd.DataFrame([prov]).T.to_csv(TAB / "T_dataset_relationship.csv", header=["value"])
 
     # ---------------- figures ----------------
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
+    fig, ax = plt.subplots(1, 2, figsize=(6.5, 2.8))
     for a, (yy, t) in zip(ax, [(y1, "D1 Cleveland (n=303)"), (y2, f"D2 Kaggle de-dup (n={len(y2)})")]):
         v = yy.value_counts().sort_index()
         b = a.bar(["No disease (0)", "Disease (1)"], v.values, color=["#4C78A8", "#E45756"])
@@ -127,14 +127,14 @@ def run():
     save(fig, "F_class_distribution")
 
     mc = pd.concat(centres.values())
-    fig, ax = plt.subplots(figsize=(9, 3.8))
+    fig, ax = plt.subplots(figsize=(6.9, 2.9))
     mm = mc.groupby("centre")[FEATURES_13].apply(lambda d: d.isna().mean() * 100).loc[list(CENTRES)]
     im = ax.imshow(mm.values, cmap="Reds", vmin=0, vmax=100, aspect="auto")
     ax.set_xticks(range(len(FEATURES_13)), FEATURES_13, rotation=45, ha="right")
     ax.set_yticks(range(len(mm)), mm.index)
     for i in range(mm.shape[0]):
         for j in range(mm.shape[1]):
-            ax.text(j, i, f"{mm.values[i, j]:.0f}", ha="center", va="center", fontsize=9)
+            ax.text(j, i, f"{mm.values[i, j]:.0f}", ha="center", va="center", fontsize=7)
     fig.colorbar(im, ax=ax, label="% missing")
     ax.set_title("Missing values by centre (UCI sources; chol/BP = 0 treated as missing)")
     save(fig, "F_missingness_by_centre")

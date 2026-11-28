@@ -1,4 +1,7 @@
-"""Shared figure style: large fonts, 600 dpi PNG + vector PDF (Reviewer 2: readability)."""
+"""Shared figure style (Reviewer 2: readability).
+
+Figures are drawn at their final printed size (at most 17.5 cm wide), so the font
+sizes below are the sizes that appear in print (7-9.5 pt). Output: 600 dpi PNG + vector PDF."""
 import matplotlib
 
 matplotlib.use("Agg")
@@ -14,8 +17,9 @@ PALETTE = {"LR": "#4C78A8", "RF": "#59A14F", "XGB": "#F28E2B", "SVM": "#B07AA1",
 
 def style():
     plt.rcParams.update({
-        "font.size": 12, "axes.titlesize": 13, "axes.labelsize": 12,
-        "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 10,
+        "font.size": 9, "axes.titlesize": 9.5, "axes.labelsize": 9, "figure.titlesize": 9.5,
+        "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 7.5,
+        "lines.linewidth": 1.3, "axes.linewidth": 0.8, "legend.frameon": False,
         "figure.dpi": 110, "savefig.dpi": 600, "axes.spines.top": False,
         "axes.spines.right": False, "font.family": "DejaVu Sans",
     })
